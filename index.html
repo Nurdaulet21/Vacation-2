@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vacation KZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f3f8fb;
+    --surface: #ffffff;
+    --surface-2: #e7f1f7;
+    --ink: #0c2130;
+    --ink-muted: #4a6579;
+    --ink-faint: #839aab;
+    --accent: #12588f;
+    --accent-deep: #0a3552;
+    --accent-soft: #dcedf7;
+    --sky: #2fa8db;
+    --sky-soft: #dff5fc;
+    --border: #d3e3ee;
+    --border-strong: #a9c7da;
+    --shadow: rgba(12, 63, 94, 0.10);
+    --good: #1f8a5f;
+    --good-soft: #dcf3e8;
+    --warn: #b3651f;
+    --warn-soft: #f7e7d7;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg: #071720;
+      --surface: #0f2530;
+      --surface-2: #122c39;
+      --ink: #e4eff5;
+      --ink-muted: #9ab2c1;
+      --ink-faint: #63808f;
+      --accent: #4fb0e6;
+      --accent-deep: #bfe7fb;
+      --accent-soft: #163748;
+      --sky: #7fdcf6;
+      --sky-soft: #123543;
+      --border: #1c3946;
+      --border-strong: #2c5266;
+      --shadow: rgba(0, 0, 0, 0.4);
+      --good: #56c793;
+      --good-soft: #113328;
+      --warn: #e0a25b;
+      --warn-soft: #3a2a15;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg: #071720; --surface: #0f2530; --surface-2: #122c39;
+    --ink: #e4eff5; --ink-muted: #9ab2c1; --ink-faint: #63808f;
+    --accent: #4fb0e6; --accent-deep: #bfe7fb; --accent-soft: #163748;
+    --sky: #7fdcf6; --sky-soft: #123543;
+    --border: #1c3946; --border-strong: #2c5266; --shadow: rgba(0,0,0,0.4);
+    --good: #56c793; --good-soft: #113328; --warn: #e0a25b; --warn-soft: #3a2a15;
+  }
+
+  *{ box-sizing: border-box; }
+  ::selection{ background: var(--sky-soft); color: var(--ink); }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Public Sans", -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a{ color: inherit; }
+  h1,h2,h3,h4{ font-family: "Source Serif 4", Georgia, serif; font-weight: 700; color: var(--ink); text-wrap: balance; margin: 0; }
+  code, .mono{ font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  .wrap{ max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+  section{ padding: 5.5rem 0; }
+  .eyebrow{
+    font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--sky); font-weight: 600; display: block; margin-bottom: 0.9rem;
+  }
+  .lede{ color: var(--ink-muted); max-width: 56ch; font-size: 1.05rem; }
+  button{ font-family: inherit; cursor: pointer; }
+  .btn{
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: 1px solid transparent; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary{ background: var(--accent); color: #fff; box-shadow: 0 6px 20px -6px var(--shadow); }
+  .btn-primary:hover{ transform: translateY(-1px); box-shadow: 0 10px 26px -8px var(--shadow); }
+  .btn-ghost{ background: transparent; color: var(--ink); border-color: var(--border-strong); }
+  .btn-ghost:hover{ background: var(--surface-2); }
+
+  /* ---------- Nav ---------- */
+  header.nav{
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner{ display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; max-width: 1140px; margin: 0 auto; }
+  .logo{ display: flex; align-items: center; gap: 0.6rem; font-weight: 800; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
+  .logo .mark{
+    width: 30px; height: 30px; border-radius: 8px; flex: none;
+    background: linear-gradient(135deg, var(--accent), var(--sky));
+    position: relative;
+  }
+  .logo .mark::before{ content:""; position:absolute; left:7px; right:7px; top:9px; height:2px; background: #fff; border-radius: 2px; }
+  .logo .mark::after{ content:""; position:absolute; left:7px; top:14px; width: 10px; height: 8px; border: 2px solid #fff; border-top: none; border-radius: 0 0 3px 3px; }
+  nav.links{ display: flex; gap: 1.8rem; }
+  nav.links a{ font-size: 0.92rem; color: var(--ink-muted); text-decoration: none; font-weight: 500; }
+  nav.links a:hover{ color: var(--accent); }
+  .nav-cta{ display: flex; align-items: center; gap: 0.8rem; }
+  @media (max-width: 820px){ nav.links{ display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding: 5rem 0 4rem;
+    background:
+      radial-gradient(60% 50% at 85% 0%, var(--accent-soft), transparent 70%),
+      var(--bg);
+    overflow: hidden;
+  }
+  .hero-grid{ display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: center; }
+  .hero h1{ font-size: clamp(2.3rem, 4.4vw, 3.4rem); line-height: 1.08; letter-spacing: -0.015em; }
+  .hero h1 em{ font-style: normal; color: var(--accent); }
+  .hero .lede{ margin-top: 1.2rem; font-size: 1.12rem; }
+  .hero-ctas{ display: flex; gap: 0.9rem; margin-top: 2rem; flex-wrap: wrap; }
+  .hero-stats{ display: flex; gap: 2.2rem; margin-top: 2.6rem; }
+  .hero-stats div{ display: flex; flex-direction: column; }
+  .hero-stats .num{ font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 1.3rem; color: var(--accent); }
+  .hero-stats .lbl{ font-size: 0.78rem; color: var(--ink-faint); }
+
+  /* floating balance card */
+  .float-card{
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: 0 24px 60px -20px var(--shadow); padding: 1.6rem;
+    animation: rise 0.9s ease both;
+  }
+  @keyframes rise{ from{ opacity:0; transform: translateY(14px);} to{opacity:1; transform: translateY(0);} }
+  .float-card .fc-head{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; }
+  .float-card .fc-head span{ font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-faint); }
+  .pill{ font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 20px; background: var(--good-soft); color: var(--good); font-weight: 600; }
+  .fc-balance{ display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .fc-balance .big{ font-family: "IBM Plex Mono", monospace; font-size: 2.6rem; font-weight: 600; color: var(--ink); }
+  .fc-balance .unit{ color: var(--ink-muted); }
+  .fc-bar{ height: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; margin: 1rem 0 1.2rem; }
+  .fc-bar-fill{ height: 100%; width: 68%; background: linear-gradient(90deg, var(--accent), var(--sky)); border-radius: 6px; }
+  .fc-rows{ display: flex; flex-direction: column; gap: 0.55rem; }
+  .fc-row{ display: flex; justify-content: space-between; font-size: 0.86rem; color: var(--ink-muted); padding-bottom: 0.55rem; border-bottom: 1px solid var(--border); }
+  .fc-row:last-child{ border-bottom: none; padding-bottom: 0; }
+  .fc-row .v{ font-family: "IBM Plex Mono", monospace; color: var(--ink); font-weight: 600; }
+
+  @media (max-width: 900px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- Section heads ---------- */
+  .section-head{ max-width: 640px; margin-bottom: 3rem; }
+  .section-head.center{ margin-left: auto; margin-right: auto; text-align: center; }
+  .section-head h2{ font-size: clamp(1.6rem, 3vw, 2.1rem); }
+
+  /* ---------- Feature grid ---------- */
+  .features{ background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .feature-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+  .feature{
+    padding: 1.7rem; border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .feature:hover{ border-color: var(--border-strong); transform: translateY(-2px); }
+  .feature .ico{
+    width: 38px; height: 38px; border-radius: 9px; background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.05rem;
+  }
+  .feature h3{ font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .feature p{ color: var(--ink-muted); font-size: 0.92rem; margin: 0; max-width: none; }
+  @media (max-width: 900px){ .feature-grid{ grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px){ .feature-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- Calculator ---------- */
+  .calc-panel{
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+    box-shadow: 0 24px 60px -30px var(--shadow);
+  }
+  .calc-form{ padding: 2.4rem; border-right: 1px solid var(--border); }
+  .calc-result{ padding: 2.4rem; background: var(--accent-deep); color: #fff; display: flex; flex-direction: column; }
+  .field{ margin-bottom: 1.2rem; }
+  .field label{ display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 0.4rem; }
+  .field select, .field input{
+    width: 100%; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--bg); color: var(--ink); font-family: inherit; font-size: 0.94rem;
+  }
+  .field-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .calc-result .r-eyebrow{ font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #bfe1f4; margin-bottom: 0.6rem; }
+  .r-total{ font-family: "IBM Plex Mono", monospace; font-size: 3.4rem; font-weight: 600; line-height: 1; }
+  .r-total span{ font-size: 1.3rem; font-weight: 500; color: #bfe1f4; }
+  .r-breakdown{ margin-top: 1.6rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+  .r-breakdown .row{ display: flex; justify-content: space-between; font-size: 0.9rem; padding-bottom: 0.6rem; border-bottom: 1px solid rgba(255,255,255,0.18); }
+  .r-breakdown .row .v{ font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+  .r-note{ margin-top: auto; padding-top: 1.4rem; font-size: 0.78rem; color: #bfe1f4; line-height: 1.5; }
+  @media (max-width: 820px){ .calc-panel{ grid-template-columns: 1fr; } .calc-form{ border-right: none; border-bottom: 1px solid var(--border); } }
+
+  /* ---------- Steps ---------- */
+  .steps{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: step; }
+  .step{ position: relative; padding-top: 0.4rem; }
+  .step::before{
+    counter-increment: step; content: counter(step, decimal-leading-zero);
+    font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; font-weight: 600; color: var(--sky);
+    display: block; margin-bottom: 0.8rem;
+  }
+  .step h3{ font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .step p{ color: var(--ink-muted); font-size: 0.92rem; }
+  @media (max-width: 820px){ .steps{ grid-template-columns: 1fr; } }
+
+  /* ---------- Roles ---------- */
+  .roles{ background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .role-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+  .role-card{ border: 1px solid var(--border); border-radius: 14px; padding: 1.8rem; background: var(--bg); }
+  .role-card .tag{ font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sky); }
+  .role-card h3{ font-size: 1.15rem; margin: 0.5rem 0 1rem; }
+  .role-card ul{ padding-left: 1.1rem; margin: 0; color: var(--ink-muted); font-size: 0.9rem; }
+  .role-card li{ margin-bottom: 0.4rem; }
+  .role-card li::marker{ color: var(--sky); }
+  @media (max-width: 900px){ .role-grid{ grid-template-columns: 1fr; } }
+
+  /* ---------- Schedule mockup ---------- */
+  .sched-card{ background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.8rem 1.8rem 1.4rem; overflow-x: auto; box-shadow: 0 20px 50px -30px var(--shadow); }
+  .sched-months{ display: grid; grid-template-columns: 150px repeat(12, minmax(34px, 1fr)); font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; color: var(--ink-faint); margin-bottom: 0.6rem; }
+  .sched-months span{ text-align: center; }
+  .sched-row{ display: grid; grid-template-columns: 150px repeat(12, minmax(34px, 1fr)); align-items: center; padding: 0.55rem 0; border-top: 1px solid var(--border); position: relative; }
+  .sched-row .who{ font-size: 0.86rem; color: var(--ink); font-weight: 600; }
+  .sched-row .track{ grid-column: 2 / span 12; position: relative; height: 20px; }
+  .bar{ position: absolute; top: 0; height: 20px; border-radius: 5px; background: var(--accent); opacity: 0.85; }
+  .bar.alt{ background: var(--sky); }
+  .bar.conflict{ background: var(--warn); }
+  .sched-legend{ display: flex; gap: 1.4rem; margin-top: 1rem; font-size: 0.8rem; color: var(--ink-muted); }
+  .sched-legend .dot{ width: 9px; height: 9px; border-radius: 3px; display: inline-block; margin-right: 0.4rem; }
+
+  /* ---------- Trust strip ---------- */
+  .trust{ display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; align-items: center; justify-content: center; padding: 2.4rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .trust-item{ display: flex; align-items: center; gap: 0.6rem; color: var(--ink-muted); font-size: 0.88rem; }
+  .trust-item .dot{ width: 8px; height: 8px; border-radius: 50%; background: var(--good); flex: none; }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+    color: #fff; border-radius: 20px; padding: 3.2rem; text-align: center; margin: 0 auto;
+  }
+  .cta-band h2{ color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .cta-band p{ color: #cfe8f6; max-width: 52ch; margin: 0.9rem auto 1.8rem; }
+  .cta-band .btn-primary{ background: #fff; color: var(--accent-deep); }
+  .cta-band .btn-ghost{ border-color: rgba(255,255,255,0.5); color: #fff; }
+
+  /* ---------- Footer ---------- */
+  footer{ padding: 3.5rem 0 2.5rem; border-top: 1px solid var(--border); }
+  .foot-grid{ display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; margin-bottom: 2rem; }
+  .foot-cols{ display: flex; gap: 3.5rem; flex-wrap: wrap; }
+  .foot-col h4{ font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 0.8rem; font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+  .foot-col a{ display: block; font-size: 0.9rem; color: var(--ink-muted); text-decoration: none; margin-bottom: 0.55rem; }
+  .foot-col a:hover{ color: var(--accent); }
+  .foot-legal{ font-size: 0.82rem; color: var(--ink-faint); border-top: 1px solid var(--border); padding-top: 1.6rem; max-width: 74ch; }
+
+  /* ---------- Month planner ---------- */
+  .planner-panel{
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 2rem; box-shadow: 0 20px 50px -30px var(--shadow);
+  }
+  .month-picker{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.6rem; }
+  .month-btn{
+    font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; padding: 0.5rem 0.9rem;
+    border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--ink-muted);
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .month-btn:hover{ border-color: var(--accent); color: var(--ink); }
+  .month-btn.active{ background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .planner-grid{ display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
+  .planner-summary{
+    background: var(--accent-deep); color: #fff; border-radius: 14px; padding: 1.6rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .planner-summary .ps-label{ font-family: "IBM Plex Mono", monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: #bfe1f4; }
+  .planner-summary .ps-big{ font-family: "IBM Plex Mono", monospace; font-size: 2.6rem; font-weight: 600; line-height: 1; }
+  .planner-summary .ps-big span{ font-size: 1.1rem; font-weight: 500; color: #bfe1f4; }
+  .ps-rows{ display: flex; flex-direction: column; gap: 0.5rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem; }
+  .ps-rows .row{ display: flex; justify-content: space-between; font-size: 0.86rem; }
+  .ps-rows .row .v{ font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+  .ps-note{ font-size: 0.78rem; color: #bfe1f4; line-height: 1.5; }
+
+  .cal-weekdays{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; margin-bottom: 0.4rem; }
+  .cal-weekdays span{ text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 0.68rem; color: var(--ink-faint); text-transform: uppercase; }
+  .cal-days{ display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; }
+  .cal-day{
+    aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border); background: var(--bg);
+    display: flex; align-items: center; justify-content: center; font-size: 0.86rem; color: var(--ink);
+    cursor: pointer; user-select: none; transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+  }
+  .cal-day.weekend{ color: var(--ink-faint); }
+  .cal-day.empty{ border: none; background: transparent; cursor: default; }
+  .cal-day:hover:not(.empty){ border-color: var(--accent); }
+  .cal-day.picked{ background: var(--accent); border-color: var(--accent); color: #fff; }
+  .cal-hint{ margin-top: 0.9rem; font-size: 0.8rem; color: var(--ink-faint); }
+  @media (max-width: 820px){ .planner-grid{ grid-template-columns: 1fr; } }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation: none !important; transition: none !important; } html{ scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="mark"></span>Vacation KZ</a>
+    <nav class="links">
+      <a href="#features">Возможности</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#planner">По месяцам</a>
+      <a href="#schedule">Планирование</a>
+      <a href="#roles">Роли</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#calculator" class="btn btn-ghost" style="padding:0.6rem 1.1rem;">Войти</a>
+      <a href="#calculator" class="btn btn-primary" style="padding:0.6rem 1.1rem;">Рассчитать отпуск</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">HR-платформа · Республика Казахстан</span>
+      <h1>Отпуска, посчитанные <em>по кодексу</em>, а не на глаз</h1>
+      <p class="lede">Vacation KZ считает баланс отпуска по нормам Трудового кодекса РК, показывает график всей команды и предупреждает о конфликтах — до того, как они станут проблемой.</p>
+      <div class="hero-ctas">
+        <a href="#calculator" class="btn btn-primary">Рассчитать отпуск →</a>
+        <a href="#features" class="btn btn-ghost">Смотреть возможности</a>
+      </div>
+      <div class="hero-stats">
+        <div><span class="num">30</span><span class="lbl">дня базовой нормы</span></div>
+        <div><span class="num">2</span><span class="lbl">языка интерфейса — KZ / RU</span></div>
+        <div><span class="num">&lt;1с</span><span class="lbl">на расчёт баланса</span></div>
+      </div>
+    </div>
+    <div class="float-card">
+      <div class="fc-head">
+        <span>Баланс сотрудника</span>
+        <span class="pill">актуально</span>
+      </div>
+      <div class="fc-balance"><span class="big">26</span><span class="unit">из 34 дней осталось</span></div>
+      <div class="fc-bar"><div class="fc-bar-fill"></div></div>
+      <div class="fc-rows">
+        <div class="fc-row"><span>Базовый отпуск</span><span class="v">30 дн.</span></div>
+        <div class="fc-row"><span>За вредные условия</span><span class="v">+4 дн.</span></div>
+        <div class="fc-row"><span>Использовано</span><span class="v">−8 дн.</span></div>
+        <div class="fc-row"><span>Рабочий год</span><span class="v">2025–2026</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Возможности</span>
+      <h2>Один расчёт, один график, без споров</h2>
+    </div>
+    <div class="feature-grid">
+      <div class="feature"><div class="ico">§</div><h3>Расчёт по нормам ТК РК</h3><p>Базовый и дополнительный отпуск — за вредность, разъездной характер, инвалидность, возраст — считаются автоматически по действующим нормам.</p></div>
+      <div class="feature"><div class="ico">↻</div><h3>Справочник норм с версиями</h3><p>Изменилось законодательство — обновите справочник. Прошлые начисления пересчитываются по нормам, которые действовали на тот момент.</p></div>
+      <div class="feature"><div class="ico">▤</div><h3>Календарь и заявки</h3><p>Сотрудник выбирает даты, система сразу проверяет остаток баланса и минимальную длину части отпуска.</p></div>
+      <div class="feature"><div class="ico">⇄</div><h3>Сводный график команды</h3><p>HR видит отпуска всех подразделений на одной шкале и получает предупреждение о пересечениях, критичных для бизнеса.</p></div>
+      <div class="feature"><div class="ico">◐</div><h3>Роли и доступ</h3><p>Сотрудник, HR и администратор видят ровно то, что им положено — от личного баланса до полного справочника норм.</p></div>
+      <div class="feature"><div class="ico">⇩</div><h3>Экспорт в Excel и PDF</h3><p>Годовой график и сводные балансы выгружаются для подписания и передачи в бухгалтерию одним нажатием.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="calculator">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Калькулятор</span>
+      <h2>Проверьте, как считается баланс</h2>
+      <p class="lede" style="margin: 0.9rem auto 0;">Введите условия сотрудника — цифры ниже пересчитаются сразу. Это ознакомительный расчёт по типовым нормам, не окончательная сумма.</p>
+    </div>
+
+    <div class="calc-panel">
+      <div class="calc-form">
+        <div class="field">
+          <label for="hireDate">Дата приёма на работу</label>
+          <input type="date" id="hireDate" value="2022-03-01">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="conditions">Условия труда</label>
+            <select id="conditions">
+              <option value="0">Обычные</option>
+              <option value="6">Вредные / опасные</option>
+              <option value="3">Разъездной характер</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="category">Категория</label>
+            <select id="category">
+              <option value="0">Общая</option>
+              <option value="3">До 18 лет</option>
+              <option value="2">Инвалидность</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="used">Использовано дней</label>
+            <input type="number" id="used" value="8" min="0">
+          </div>
+          <div class="field">
+            <label for="carried">Перенесено дней</label>
+            <input type="number" id="carried" value="0" min="0">
+          </div>
+        </div>
+      </div>
+      <div class="calc-result">
+        <span class="r-eyebrow">Остаток на сегодня</span>
+        <div class="r-total" id="rTotal">17<span> дней</span></div>
+        <div class="r-breakdown">
+          <div class="row"><span>Базовая норма</span><span class="v" id="rBase">30 дн.</span></div>
+          <div class="row"><span>Дополнительно по условиям</span><span class="v" id="rExtra">+4 дн.</span></div>
+          <div class="row"><span>Перенесено</span><span class="v" id="rCarried">+0 дн.</span></div>
+          <div class="row"><span>Использовано</span><span class="v" id="rUsed">−8 дн.</span></div>
+          <div class="row"><span>Стаж на дату расчёта</span><span class="v" id="rTenure">—</span></div>
+        </div>
+        <p class="r-note">Ориентировочный расчёт по типовым нормам ТК РК. Точные значения — после проверки юристом и настройки справочника норм.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planner">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Планирование по месяцам</span>
+      <h2>Сколько дней будет доступно, например, в декабре</h2>
+      <p class="lede" style="margin: 0.9rem auto 0;">Выберите месяц — система покажет, сколько дней накопится у сотрудника к этому моменту, и даст отметить даты прямо в календаре.</p>
+    </div>
+
+    <div class="planner-panel">
+      <div class="month-picker" id="monthPicker">
+        <button class="month-btn" data-m="0">Янв</button>
+        <button class="month-btn" data-m="1">Фев</button>
+        <button class="month-btn" data-m="2">Мар</button>
+        <button class="month-btn" data-m="3">Апр</button>
+        <button class="month-btn" data-m="4">Май</button>
+        <button class="month-btn" data-m="5">Июн</button>
+        <button class="month-btn" data-m="6">Июл</button>
+        <button class="month-btn" data-m="7">Авг</button>
+        <button class="month-btn" data-m="8">Сен</button>
+        <button class="month-btn" data-m="9">Окт</button>
+        <button class="month-btn" data-m="10">Ноя</button>
+        <button class="month-btn active" data-m="11">Дек</button>
+      </div>
+
+      <div class="planner-grid">
+        <div>
+          <div class="cal-weekdays">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div class="cal-days" id="calDays"></div>
+          <p class="cal-hint">Кликните по дням, чтобы отметить желаемый отпуск — остаток пересчитается сразу.</p>
+        </div>
+
+        <div class="planner-summary">
+          <div>
+            <span class="ps-label" id="psMonthLabel">Декабрь 2026</span>
+            <div class="ps-big" id="psAvailable">26<span> дней доступно</span></div>
+          </div>
+          <div class="ps-rows">
+            <div class="row"><span>Накоплено к этому месяцу</span><span class="v" id="psAccrued">34 дн.</span></div>
+            <div class="row"><span>Использовано ранее</span><span class="v" id="psUsedRow">−8 дн.</span></div>
+            <div class="row"><span>Отмечено в календаре</span><span class="v" id="psPicked">0 дн.</span></div>
+            <div class="row"><span>Останется после отпуска</span><span class="v" id="psRemaining">26 дн.</span></div>
+          </div>
+          <p class="ps-note">Накопление показано пропорционально месяцу года от годовой нормы, введённой в калькуляторе выше. Точный график начисления зависит от рабочего года сотрудника.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Как это работает</span>
+      <h2>От данных сотрудника до подписанного графика</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Занесите данные</h3><p>Дата приёма, условия труда, категория — вручную или импортом из существующей HR-системы.</p></div>
+      <div class="step"><h3>Получите баланс</h3><p>Система считает дни по каждому основанию отдельно и хранит историю расчётов с версией применённой нормы.</p></div>
+      <div class="step"><h3>Спланируйте и утвердите</h3><p>Сотрудники подают заявки в календаре, HR видит пересечения и утверждает сводный график компании.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Планирование</span>
+      <h2>Весь отдел — на одной шкале</h2>
+      <p class="lede" style="margin: 0.9rem auto 0;">Система заранее показывает, где отпуска пересекаются критично для бизнеса.</p>
+    </div>
+    <div class="sched-card">
+      <div class="sched-months">
+        <span></span>
+        <span>Янв</span><span>Фев</span><span>Мар</span><span>Апр</span><span>Май</span><span>Июн</span>
+        <span>Июл</span><span>Авг</span><span>Сен</span><span>Окт</span><span>Ноя</span><span>Дек</span>
+      </div>
+      <div class="sched-row">
+        <span class="who">А. Сериков</span>
+        <div class="track"><div class="bar" style="left: 42%; width: 9%;"></div></div>
+      </div>
+      <div class="sched-row">
+        <span class="who">Д. Ахметова</span>
+        <div class="track"><div class="bar alt" style="left: 58%; width: 8%;"></div></div>
+      </div>
+      <div class="sched-row">
+        <span class="who">Н. Байжанов</span>
+        <div class="track">
+          <div class="bar conflict" style="left: 40%; width: 10%;"></div>
+        </div>
+      </div>
+      <div class="sched-row">
+        <span class="who">К. Смагулова</span>
+        <div class="track"><div class="bar" style="left: 12%; width: 8%;"></div></div>
+      </div>
+      <div class="sched-legend">
+        <span><span class="dot" style="background:var(--accent);"></span>Утверждено</span>
+        <span><span class="dot" style="background:var(--sky);"></span>На согласовании</span>
+        <span><span class="dot" style="background:var(--warn);"></span>Пересечение — нужна проверка</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="roles" id="roles">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Роли</span>
+      <h2>Каждому — свой экран</h2>
+    </div>
+    <div class="role-grid">
+      <div class="role-card">
+        <span class="tag">Сотрудник</span>
+        <h3>Личный кабинет</h3>
+        <ul>
+          <li>Баланс с разбивкой по основаниям</li>
+          <li>Подача заявки в календаре</li>
+          <li>Статус согласования в реальном времени</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <span class="tag">HR</span>
+        <h3>Панель управления</h3>
+        <ul>
+          <li>Балансы всех сотрудников и фильтры</li>
+          <li>Справочник норм с историей версий</li>
+          <li>Сводный график и разрешение конфликтов</li>
+        </ul>
+      </div>
+      <div class="role-card">
+        <span class="tag">Администратор</span>
+        <h3>Настройки компании</h3>
+        <ul>
+          <li>Пользователи и права доступа</li>
+          <li>Рабочий год, производственный календарь</li>
+          <li>Региональные особенности расчёта</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="trust">
+    <div class="trust-item"><span class="dot"></span>Соответствие ТК РК</div>
+    <div class="trust-item"><span class="dot"></span>Интерфейс на казахском и русском</div>
+    <div class="trust-item"><span class="dot"></span>Шифрование данных при хранении и передаче</div>
+    <div class="trust-item"><span class="dot"></span>Журнал аудита всех изменений</div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Постройте график отпусков без сюрпризов</h2>
+      <p>Занесите первого сотрудника и посмотрите расчёт баланса за секунды — без установки и без бумажных таблиц.</p>
+      <div class="hero-ctas" style="justify-content:center;">
+        <a href="#calculator" class="btn btn-primary">Рассчитать отпуск →</a>
+        <a href="#features" class="btn btn-ghost">Все возможности</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <a href="#top" class="logo"><span class="mark"></span>Vacation KZ</a>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Продукт</h4>
+          <a href="#features">Возможности</a>
+          <a href="#calculator">Калькулятор</a>
+          <a href="#schedule">Планирование</a>
+        </div>
+        <div class="foot-col">
+          <h4>Компания</h4>
+          <a href="#roles">Роли и доступ</a>
+          <a href="#top">О проекте</a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-legal">Vacation KZ — демонстрационный концепт по техническому заданию проекта. Нормы Трудового кодекса РК, использованные в расчётах, — рабочие ориентиры и должны быть проверены юристом по трудовому праву до использования в реальных начислениях.</p>
+  </div>
+</footer>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  function calc(){
+    const hireDate = new Date($('hireDate').value || '2022-01-01');
+    const extra = Number($('conditions').value) + Number($('category').value);
+    const used = Number($('used').value) || 0;
+    const carried = Number($('carried').value) || 0;
+    const base = 30;
+
+    const now = new Date('2026-08-27');
+    let years = now.getFullYear() - hireDate.getFullYear();
+    const m = now.getMonth() - hireDate.getMonth();
+    if (m < 0 || (m === 0 && now.getDate() < hireDate.getDate())) years--;
+    years = Math.max(years, 0);
+
+    const accrued = base + extra + carried;
+    const total = Math.max(accrued - used, 0);
+
+    $('rTotal').innerHTML = total + '<span> дней</span>';
+    $('rBase').textContent = base + ' дн.';
+    $('rExtra').textContent = '+' + extra + ' дн.';
+    $('rCarried').textContent = '+' + carried + ' дн.';
+    $('rUsed').textContent = '−' + used + ' дн.';
+    $('rTenure').textContent = years + ' ' + (years === 1 ? 'год' : (years >= 2 && years <= 4 ? 'года' : 'лет'));
+  }
+  ['hireDate','conditions','category','used','carried'].forEach(id => {
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+  calc();
+
+  // ---------- Month planner ----------
+  const MONTH_NAMES = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  const YEAR = 2026;
+  let selectedMonth = 11;
+  let pickedDays = new Set();
+
+  function renderCalendar(monthIndex){
+    pickedDays = new Set();
+    const grid = $('calDays');
+    grid.innerHTML = '';
+    const firstDay = new Date(YEAR, monthIndex, 1);
+    const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
+    let startOffset = firstDay.getDay() - 1; // Monday-first
+    if (startOffset < 0) startOffset = 6;
+
+    for (let i = 0; i < startOffset; i++){
+      const cell = document.createElement('div');
+      cell.className = 'cal-day empty';
+      grid.appendChild(cell);
+    }
+    for (let d = 1; d <= daysInMonth; d++){
+      const cell = document.createElement('div');
+      const dow = new Date(YEAR, monthIndex, d).getDay();
+      cell.className = 'cal-day' + ((dow === 0 || dow === 6) ? ' weekend' : '');
+      cell.textContent = d;
+      cell.addEventListener('click', () => {
+        if (pickedDays.has(d)) { pickedDays.delete(d); cell.classList.remove('picked'); }
+        else { pickedDays.add(d); cell.classList.add('picked'); }
+        updatePlanner();
+      });
+      grid.appendChild(cell);
+    }
+  }
+
+  function updatePlanner(){
+    const annual = base_total();
+    const carried = Number($('carried').value) || 0;
+    const used = Number($('used').value) || 0;
+
+    const accrued = Math.round((annual) * (selectedMonth + 1) / 12) + carried;
+    const picked = pickedDays.size;
+    const remaining = Math.max(accrued - used - picked, 0);
+
+    $('psMonthLabel').textContent = MONTH_NAMES[selectedMonth] + ' ' + YEAR;
+    $('psAvailable').innerHTML = Math.max(accrued - used, 0) + '<span> дней доступно</span>';
+    $('psAccrued').textContent = accrued + ' дн.';
+    $('psUsedRow').textContent = '−' + used + ' дн.';
+    $('psPicked').textContent = picked + ' дн.';
+    $('psRemaining').textContent = remaining + ' дн.';
+  }
+
+  function base_total(){
+    const extra = Number($('conditions').value) + Number($('category').value);
+    return 30 + extra;
+  }
+
+  document.querySelectorAll('.month-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.month-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedMonth = Number(btn.dataset.m);
+      renderCalendar(selectedMonth);
+      updatePlanner();
+    });
+  });
+
+  ['conditions','category','used','carried'].forEach(id => {
+    $(id).addEventListener('input', updatePlanner);
+    $(id).addEventListener('change', updatePlanner);
+  });
+
+  renderCalendar(selectedMonth);
+  updatePlanner();
+</script>
+
+</body>
+</html>
